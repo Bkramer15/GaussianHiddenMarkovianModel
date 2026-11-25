@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.DS_Store
+
+# data and outputs
+Backend/Data/
+*.csv
+*.xlsx
+*.pkl
+*.joblib
+*.npy

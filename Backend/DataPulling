@@ -1,0 +1,11 @@
+import pandas as pd
+import numpy as np
+
+df = pd.read_csv("/Users/birhanukramer/Downloads/wallets_features.csv")
+multi = df[df.duplicated("address", keep=False)]   # much faster than groupby.filter on ~1M rows
+print(len(multi) / len(df))
+
+cols = [c for c in df.columns if c not in ("address", "Time step", "class")]
+varies = multi.groupby("address")[cols].nunique().gt(1).mean()
+print(f"{(varies > 0).sum()} of {len(cols)} features change within a wallet")
+print(varies[varies > 0].sort_values(ascending=False))
